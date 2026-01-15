@@ -56,9 +56,6 @@
                 </div>
             </div>
 
-            <!-- Main Logo with Celebration -->
-            <!-- Logo Moved to Background -->
-
             <!-- Tagline with Typing Effect -->
             <div class="mt-6">
                 <h1
@@ -253,9 +250,7 @@
                                     </div>
                                 </div>
                             </div>
-                            </div>
                         </div>
-
 
                         <!-- CTA Button -->
                         <div class="pt-8 text-center">
@@ -307,9 +302,7 @@
             </div>
         </div>
 
-        <!-- Ticker Removed -->
-
-        <!-- JOURNEY TIMELINE - Enhanced -->
+        <!-- JOURNEY TIMELINE - Enhanced with New Card Design -->
         <div x-show="plan" x-transition:enter="transition ease-out duration-700"
             x-transition:enter-start="opacity-0 translate-y-20" x-transition:enter-end="opacity-100 translate-y-0"
             class="relative mb-20">
@@ -342,112 +335,115 @@
                 </div>
             </div>
 
-            <!-- Interactive Timeline -->
-            <div class="relative">
-                <!-- Timeline Line -->
-                <div
-                    class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-transparent via-[#daa520] to-transparent opacity-30">
-                </div>
+            <!-- Match Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="(stop, index) in plan?.itinerary" :key="index">
+                    <!-- Match Card -->
+                    <div @click="openModal(stop)"
+                        class="group relative bg-gradient-to-br from-white to-gray-50 rounded-2xl overflow-hidden shadow-xl border-2 border-gray-100 hover:border-[#daa520] cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl active:scale-95">
 
-                <!-- Timeline Items -->
-                <div class="space-y-20">
-                    <template x-for="(stop, index) in plan?.itinerary" :key="index">
-                        <div class="relative flex items-center justify-center"
-                            :class="index % 2 === 0 ? 'flex-row-reverse' : ''">
-
-                            <!-- Content Card -->
-                            <div class="w-full md:w-5/12" :class="index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'">
-                                <div @click="openModal(stop); console.log('Card clicked', stop)"
-                                    class="group relative bg-white rounded-3xl p-8 shadow-2xl border-2 border-gray-100 hover:border-[#daa520] cursor-pointer transform transition-all duration-500 hover:scale-[1.02] hover:shadow-3xl active:scale-95">
-
-                                    <!-- Card Decoration -->
-                                    <div
-                                        class="absolute -top-3 -right-3 w-12 h-12 bg-[#daa520] rounded-full flex items-center justify-center text-white font-bold shadow-lg">
-                                        <span x-text="index + 1"></span>
-                                    </div>
-
-                                    <!-- Match Info -->
-                                    <div class="mb-6">
-                                        <div class="flex items-center justify-between mb-4">
-                                            <h4 class="text-2xl font-bold text-gray-800" x-text="stop.city"></h4>
-                                            <span
-                                                class="bg-gradient-to-r from-[#daa520] to-[#c1272d] text-white px-4 py-1 rounded-full text-sm font-bold"
-                                                x-text="stop.match.stage"></span>
-                                        </div>
-
-                                        <div class="flex items-center justify-center gap-6 py-4 bg-gray-50 rounded-xl">
-                                            <div class="text-center">
-                                                <img :src="getFlagUrl(plan?.team)"
-                                                    class="w-10 h-10 rounded-full border-2 border-white shadow mx-auto mb-2 object-cover">
-                                                <div class="font-bold text-gray-800" x-text="plan?.team"></div>
-                                            </div>
-                                            <div class="text-center">
-                                                <div class="text-2xl text-[#c1272d] font-bold">VS</div>
-                                                <div class="text-xs text-gray-500 mt-1" x-text="stop.date"></div>
-                                            </div>
-                                            <div class="text-center">
-                                                <img :src="getFlagUrl(stop.match.opponent)"
-                                                    class="w-10 h-10 rounded-full border-2 border-white shadow mx-auto mb-2 object-cover">
-                                                <div class="font-bold text-gray-800" x-text="stop.match.opponent"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    </div>
-
-
-
-                                    <!-- Stadium & Budget Total -->
-                                    <div class="space-y-4">
-                                        <div class="flex items-center gap-3 text-gray-600">
-                                            <svg class="w-5 h-5 text-[#daa520]" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                                            </svg>
-                                            <span class="font-medium" x-text="stop.stadium.name"></span>
-                                        </div>
-                                        <div class="flex items-center gap-3 text-gray-600">
-                                            <svg class="w-5 h-5 text-[#daa520]" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                            </svg>
-                                            <span class="font-bold text-lg text-[#c1272d]"
-                                                x-text="formatCurrency(stop.estimated_cost)"></span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Hover Effect -->
-                                    <div
-                                        class="absolute inset-0 bg-gradient-to-r from-[#daa520]/0 to-[#c1272d]/0 group-hover:from-[#daa520]/5 group-hover:to-[#c1272d]/5 rounded-3xl transition-all duration-500">
-                                    </div>
+                        <!-- City Header -->
+                        <div class="bg-gradient-to-r from-[#c1272d] to-[#daa520] p-6 relative overflow-hidden">
+                            <!-- Stadium Silhouette -->
+                            <div class="absolute inset-0 opacity-10">
+                                <div class="w-full h-full"
+                                    style="background-image: url('data:image/svg+xml,<svg viewBox=\" 0 0 100 30\"
+                                    xmlns=\"http://www.w3.org/2000/svg\">
+                                    <path d=\"M0,30 Q25,15 50,15 T100,30\" fill=\"white\" /></svg>'); background-repeat:
+                                    repeat-x;">
                                 </div>
                             </div>
-                        </div>
-                    </template>
-                </div>
 
-                <!-- Final Trophy -->
-                <div class="flex justify-center mt-20">
-                    <div class="relative">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-r from-[#ffd700] to-[#daa520] rounded-full blur-3xl opacity-30">
-                        </div>
-                        <div
-                            class="relative bg-gradient-to-br from-[#ffd700] to-[#b8860b] w-24 h-24 rounded-full flex items-center justify-center shadow-2xl border-4 border-white animate-pulse">
-                            <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                    d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 00-.565.133l-1.756 1.05a3 3 0 00-1.012 4.109A1 1 0 019 20a1 1 0 01-.989-1.28l.588-2.94a1 1 0 00-.735-1.127l-5.46-1.815zM8 4a1 1 0 00-1 1v1.323l2-1.582V4z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="text-center mt-4">
-                            <div
-                                class="text-2xl font-bold bg-gradient-to-r from-[#ffd700] to-[#daa520] bg-clip-text text-transparent">
-                                Glory Awaits!
+                            <div class="relative z-10 flex justify-between items-center">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white" x-text="stop.city"></h3>
+                                    <p class="text-white/90 text-sm font-medium mt-1" x-text="stop.match?.stage"></p>
+                                </div>
+                                <button
+                                    class="bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-sm transition-colors">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
+
+                        <!-- Hover Effect Border -->
+                        <div
+                            class="absolute inset-0 border-2 border-transparent group-hover:border-[#daa520] rounded-2xl transition-all duration-300 pointer-events-none">
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Total Cost Summary -->
+            <div
+                class="mt-12 bg-gradient-to-r from-white to-amber-50 rounded-2xl p-8 border-2 border-[#daa520]/30 shadow-lg">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Journey Summary</h4>
+                        <p class="text-gray-600">
+                            <span x-text="plan?.team"></span>'s path through <span
+                                x-text="plan?.itinerary?.length"></span> host cities
+                        </p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <div class="text-sm text-gray-500 uppercase font-bold mb-1">Total Estimated Cost</div>
+                        <div
+                            class="text-4xl font-bold bg-gradient-to-r from-[#c1272d] to-[#daa520] bg-clip-text text-transparent">
+                            <span x-text="formatCurrency(plan?.total_cost)"></span>
+                        </div>
+                        <div class="text-sm text-gray-500 mt-2">
+                            <span
+                                x-text="budget_tier === 'budget' ? 'Budget' : budget_tier === 'mid' ? 'Comfort' : 'Luxury'"></span>
+                            Experience
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Trophy Celebration -->
+            <div class="flex justify-center mt-20">
+                <div class="relative">
+                    <!-- Glow Effect -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#ffd700] to-[#daa520] rounded-full blur-3xl opacity-30 animate-pulse">
+                    </div>
+
+                    <!-- Trophy Container -->
+                    <div
+                        class="relative bg-gradient-to-br from-[#ffd700] via-[#daa520] to-[#b8860b] w-32 h-32 rounded-full flex items-center justify-center shadow-2xl border-8 border-white transform hover:scale-110 transition-transform duration-500">
+                        <!-- Trophy -->
+                        <svg class="w-16 h-16 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 00-.565.133l-1.756 1.05a3 3 0 00-1.012 4.109A1 1 0 019 20a1 1 0 01-.989-1.28l.588-2.94a1 1 0 00-.735-1.127l-5.46-1.815zM8 4a1 1 0 00-1 1v1.323l2-1.582V4z"
+                                clip-rule="evenodd" />
+                        </svg>
+
+                        <!-- Small Footballs -->
+                        <div
+                            class="absolute -top-2 -left-2 w-8 h-8 bg-[#c1272d] rounded-full border-4 border-white shadow-lg animate-bounce-slow">
+                            <div class="w-full h-full flex items-center justify-center text-white text-xs font-bold">⚽
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-[#006233] rounded-full border-4 border-white shadow-lg animate-bounce-slow"
+                            style="animation-delay: 0.5s;">
+                            <div class="w-full h-full flex items-center justify-center text-white text-xs font-bold">⚽
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trophy Label -->
+                    <div class="text-center mt-6">
+                        <div
+                            class="text-2xl font-bold bg-gradient-to-r from-[#ffd700] to-[#daa520] bg-clip-text text-transparent">
+                            Glory Awaits!
+                        </div>
+                        <p class="text-gray-600 mt-2 max-w-md mx-auto">
+                            Follow <span x-text="plan?.team"></span>'s journey to lift the AFCON 2025 trophy!
+                        </p>
                     </div>
                 </div>
             </div>
@@ -480,7 +476,7 @@
 
     </div>
 
-    <!-- Modal remains mostly the same but enhanced -->
+    <!-- Modal -->
     <div x-show="modalOpen" class="fixed inset-0 z-50 overflow-y-auto" style="display: none;">
         <!-- Modal backdrop -->
         <div x-show="modalOpen" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0"
@@ -495,110 +491,194 @@
                     x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="ease-in duration-300" x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-90"
-                    class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:w-full sm:max-w-2xl border-4 border-amber-400"
+                    class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-[2rem] shadow-2xl overflow-hidden"
                     @click.outside="modalOpen = false">
 
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 class="text-3xl font-bold text-gray-800" x-text="selectedCity?.city"></h3>
-                                <p class="text-gray-500 mt-1" x-text="selectedCity?.city_metadata?.description"></p>
-                            </div>
+                    <!-- Modal Header Image/Gradient -->
+                    <div class="relative h-48 bg-gradient-to-r from-[#c1272d] to-[#006233]">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute inset-0"
+                            :style="`background-image: url('${selectedCity?.city_metadata?.image_url || ''}'); background-size: cover; background-position: center; opacity: 0.4; mix-blend-mode: overlay;`">
+                        </div>
+
+                        <div class="absolute top-4 right-4 z-10">
                             <button @click="modalOpen = false"
-                                class="text-gray-400 hover:text-gray-600 transition-colors">
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                class="bg-black/20 hover:bg-black/40 text-white rounded-full p-2 transition-colors backdrop-blur-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
                         </div>
 
-                        <!-- Recommended Accommodation -->
-                        <div class="mb-8 bg-blue-50 rounded-2xl p-6 border border-blue-100" x-show="selectedCity?.city_metadata?.description">
-                             <h4 class="text-lg font-bold text-blue-900 mb-2 flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                                Recommended Accommodation
-                             </h4>
-                             <p class="text-blue-800 font-medium" x-text="selectedCity?.city_metadata?.description.replace('Stay at ', '')"></p>
+                        <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/80 to-transparent">
+                            <h3 class="text-4xl font-black text-white tracking-tight" x-text="selectedCity?.city"></h3>
+                            <p class="text-white/90 font-medium text-lg mt-1"
+                                x-text="selectedCity?.city_metadata?.description"></p>
                         </div>
+                    </div>
 
-                        <!-- Budget Breakdown -->
-                        <div class="mb-8" x-show="selectedCity?.costs?.breakdown">
-                            <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                <svg class="w-6 h-6 text-[#daa520]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                Estimated Daily Budget
-                            </h4>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                <!-- Hotel -->
-                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 text-center">
-                                    <div class="text-xs text-gray-500 uppercase font-bold mb-1">Hotel</div>
-                                    <div class="font-bold text-gray-800" x-text="formatCurrency(selectedCity?.costs?.breakdown?.hotel || 0)"></div>
-                                </div>
-                                <!-- Food -->
-                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 text-center">
-                                    <div class="text-xs text-gray-500 uppercase font-bold mb-1">Food</div>
-                                    <div class="font-bold text-gray-800" x-text="formatCurrency(selectedCity?.costs?.breakdown?.food || 0)"></div>
-                                </div>
-                                <!-- Transport -->
-                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 text-center">
-                                    <div class="text-xs text-gray-500 uppercase font-bold mb-1">Transport</div>
-                                    <div class="font-bold text-gray-800" x-text="formatCurrency(selectedCity?.costs?.breakdown?.transport || 0)"></div>
-                                </div>
-                                <!-- Exploration -->
-                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 text-center">
-                                    <div class="text-xs text-gray-500 uppercase font-bold mb-1">Activities</div>
-                                    <div class="font-bold text-gray-800" x-text="formatCurrency(selectedCity?.costs?.breakdown?.exploration || 0)"></div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                        <!-- Must Visit Section -->
-                        <div class="mb-8">
-                            <h4 class="text-xl font-bold text-[#c1272d] mb-4 flex items-center gap-2">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 21v-8a2 2 0 012-2h14a2 2 0 012 2v8M10 21h4m-4-10V7a3 3 0 013-3h0a3 3 0 013 3v4" />
-                                </svg>
-                                Must Visit Places
-                            </h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <template x-for="place in selectedCity?.must_visit" :key="place.name">
+                            <!-- Column 1: Match & Stadium -->
+                            <div class="lg:col-span-2 space-y-8">
+
+                                <!-- Match Info Box -->
+                                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                                     <div
-                                        class="bg-amber-50 rounded-xl p-4 border border-amber-100 hover:border-amber-300 transition-colors">
-                                        <div class="font-bold text-gray-800" x-text="place.name"></div>
-                                        <div class="text-xs text-[#daa520] font-bold uppercase tracking-wider mb-2"
-                                            x-text="place.category"></div>
-                                        <p class="text-sm text-gray-600" x-text="place.description"></p>
+                                        class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                                        <h4 class="font-bold text-gray-800 flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full bg-[#c1272d]"></div>
+                                            Match Details
+                                        </h4>
+                                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest"
+                                            x-text="selectedCity?.match?.stage"></span>
                                     </div>
-                                </template>
-                                <div x-show="!selectedCity?.must_visit?.length"
-                                    class="col-span-2 text-gray-400 italic text-center py-4">
-                                    No specific recommendations available for this stop.
+                                    <div class="p-6">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-4">
+                                                <img :src="getFlagUrl(plan?.team)"
+                                                    class="w-12 h-12 rounded-full shadow-sm">
+                                                <span class="font-bold text-gray-800" x-text="plan?.team"></span>
+                                            </div>
+                                            <div class="text-2xl font-black text-gray-200">VS</div>
+                                            <div class="flex items-center gap-4">
+                                                <span class="font-bold text-gray-800"
+                                                    x-text="selectedCity?.match?.opponent"></span>
+                                                <img :src="getFlagUrl(selectedCity?.match?.opponent)"
+                                                    class="w-12 h-12 rounded-full shadow-sm">
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="mt-6 flex items-center gap-2 text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                            <svg class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                            <span class="font-medium" x-text="selectedCity?.stadium?.name"></span>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Match Details -->
-                        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                            <h4 class="text-lg font-bold text-gray-800 mb-4">Match Details</h4>
-                            <div class="flex justify-between items-center">
+                                <!-- Recommended Places -->
                                 <div>
-                                    <div class="text-sm text-gray-500">Opponent</div>
-                                    <div class="font-bold text-xl text-[#c1272d]"
-                                        x-text="selectedCity?.match?.opponent"></div>
+                                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-[#daa520]" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                                        </svg>
+                                        City Highlights
+                                    </h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <template x-for="place in selectedCity?.must_visit" :key="place.name">
+                                            <div
+                                                class="p-4 rounded-xl border border-gray-100 hover:border-[#daa520]/50 hover:bg-amber-50/30 transition-colors group">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <div class="font-bold text-gray-800 group-hover:text-[#c1272d] transition-colors"
+                                                        x-text="place.name"></div>
+                                                    <span
+                                                        class="text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-gray-100 px-2 py-1 rounded"
+                                                        x-text="place.category"></span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 leading-snug"
+                                                    x-text="place.description"></p>
+                                            </div>
+                                        </template>
+                                        <div x-show="!selectedCity?.must_visit?.length"
+                                            class="col-span-2 text-gray-400 italic text-sm">
+                                            Explore the city freely to discover its hidden gems!
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="text-right">
-                                    <div class="text-sm text-gray-500">Stadium</div>
-                                    <div class="font-bold text-gray-800" x-text="selectedCity?.stadium?.name"></div>
+
+                            </div>
+
+                            <!-- Column 2: Budget & Accommodation (Sidebar) -->
+                            <div class="space-y-6">
+
+                                <!-- Budget Panel -->
+                                <div class="bg-gray-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                                    <div
+                                        class="absolute top-0 right-0 w-32 h-32 bg-[#daa520] rounded-full filter blur-[60px] opacity-20">
+                                    </div>
+
+                                    <div class="relative z-10">
+                                        <h5 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">
+                                            Estimated Cost</h5>
+                                        <div class="text-3xl font-black text-white"
+                                            x-text="formatCurrency(selectedCity?.estimated_cost)"></div>
+
+                                        <div class="mt-6 space-y-4">
+                                            <!-- Hotel Item -->
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div
+                                                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                                                        <svg class="w-4 h-4 text-[#daa520]" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                                        </svg>
+                                                    </div>
+                                                    <span class="text-sm font-medium text-gray-300">Stay</span>
+                                                </div>
+                                                <span class="font-bold"
+                                                    x-text="formatCurrency(selectedCity?.costs?.breakdown?.hotel || 0)"></span>
+                                            </div>
+
+                                            <!-- Food Item -->
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div
+                                                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                                                        <svg class="w-4 h-4 text-[#daa520]" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        </svg>
+                                                    </div>
+                                                    <span class="text-sm font-medium text-gray-300">Food</span>
+                                                </div>
+                                                <span class="font-bold"
+                                                    x-text="formatCurrency(selectedCity?.costs?.breakdown?.food || 0)"></span>
+                                            </div>
+
+                                            <!-- Transport Item -->
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div
+                                                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                                                        <svg class="w-4 h-4 text-[#daa520]" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                                        </svg>
+                                                    </div>
+                                                    <span class="text-sm font-medium text-gray-300">Transport</span>
+                                                </div>
+                                                <span class="font-bold"
+                                                    x-text="formatCurrency(selectedCity?.costs?.breakdown?.transport || 0)"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Accommodation Rec -->
+                                <div class="bg-blue-50/50 rounded-2xl p-6 border border-blue-100"
+                                    x-show="selectedCity?.city_metadata?.description">
+                                    <h5 class="text-xs font-bold text-blue-800 uppercase tracking-widest mb-3">
+                                        Recommended Area</h5>
+                                    <p class="text-sm text-blue-900 leading-relaxed font-medium"
+                                        x-text="selectedCity?.city_metadata?.description.replace('Stay at ', '')"></p>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="mt-8 flex justify-center">
-                            <button @click="modalOpen = false"
-                                class="bg-[#c1272d] text-white px-8 py-3 rounded-full font-bold hover:bg-[#a01e23] transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-                                Close Details
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -606,6 +686,7 @@
         </div>
     </div>
 </div>
+
 <!-- PREMIUM FOOTER -->
 <footer class="relative bg-gradient-to-br from-[#1a1a1a] to-[#2d2d2d] text-white pt-20 pb-10 overflow-hidden mt-20">
     <!-- Footer Pattern -->
@@ -723,7 +804,6 @@
         </div>
     </div>
 </footer>
-</div>
 
 <style>
     @keyframes float {
@@ -923,7 +1003,7 @@
                     });
 
                     const data = await response.json();
-                    console.log(data); 
+                    console.log(data);
                     if (!response.ok) {
                         throw new Error(data.error || data.details || 'Failed to fetch plan.');
                     }
@@ -1025,16 +1105,11 @@
                     'Mauritania': '🇲🇷'
                 };
                 return flagMap[countryName] || '🏴';
-            }
-            ,
+            },
 
             getFlagUrl(teamName) {
-                if (!teamName || teamName === 'TBD' || teamName.includes('Opponent')) return '/images/national_teams_flags/caf.png'; 
-                // Filenames are lowercase without spaces, e.g., "burkinafaso.png", "ivorycoast.png"
+                if (!teamName || teamName === 'TBD' || teamName.includes('Opponent')) return '/images/national_teams_flags/caf.png';
                 const filename = teamName.toLowerCase().replace(/\s+/g, '');
-                // Note: If the file doesn't exist, the browser will show the alt text or a broken image. 
-                // Ideally we'd have a list of valid files, but for now we trust the generation logic.
-                // We must NOT return 'morocco.png' as a catch-all.
                 return `/images/national_teams_flags/${filename}.png`;
             },
         }
