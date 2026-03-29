@@ -29,10 +29,7 @@
         </div>
 
         <!-- Background Logo Watermark (Atlas Go) -->
-        <div class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none z-0">
-            <img src="/images/atlas_go_logo.png" alt="Atlas Go Watermark"
-                class="w-[800px] max-w-full h-auto object-contain animate-float-slow mix-blend-overlay filter sepia-[0.2]">
-        </div>
+
     </div>
 
     <!-- Celebration Confetti Container -->
@@ -343,30 +340,44 @@
                         class="group relative bg-gradient-to-br from-white to-gray-50 rounded-2xl overflow-hidden shadow-xl border-2 border-gray-100 hover:border-[#daa520] cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl active:scale-95">
 
                         <!-- City Header -->
-                        <div class="bg-gradient-to-r from-[#c1272d] to-[#daa520] p-6 relative overflow-hidden">
-                            <!-- Stadium Silhouette -->
-                            <div class="absolute inset-0 opacity-10">
-                                <div class="w-full h-full"
-                                    style="background-image: url('data:image/svg+xml,<svg viewBox=\" 0 0 100 30\"
-                                    xmlns=\"http://www.w3.org/2000/svg\">
-                                    <path d=\"M0,30 Q25,15 50,15 T100,30\" fill=\"white\" /></svg>'); background-repeat:
-                                    repeat-x;">
-                                </div>
-                            </div>
+                        <div class="relative p-6 h-48 overflow-hidden transition-all duration-300">
+                             <!-- Stadium Image Background -->
+                             <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                  :style="`background-image: url('${getStadiumImageUrl(stop.stadium?.name)}');`">
+                             </div>
+                             
+                             <!-- Gradient Overlay -->
+                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
 
-                            <div class="relative z-10 flex justify-between items-center">
-                                <div>
-                                    <h3 class="text-2xl font-bold text-white" x-text="stop.city"></h3>
-                                    <p class="text-white/90 text-sm font-medium mt-1" x-text="stop.match?.stage"></p>
+                            <!-- Stadium Silhouette (Optional: Removed or kept as subtle overlay) -->
+                            <!-- <div class="absolute inset-0 opacity-10">...</div> -->
+
+                            <div class="relative z-10 flex justify-between items-start h-full flex-col">
+
+                                <div class="w-full flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-3xl font-black text-white tracking-tight drop-shadow-md" x-text="stop.city"></h3>
+                                        <p class="text-white/90 text-sm font-bold uppercase tracking-wider mt-1 flex items-center gap-2">
+                                            <span x-text="stop.match?.stage"></span>
+                                        </p>
+                                    </div>
+                                    <button
+                                        class="bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-sm transition-colors border border-white/30">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
                                 </div>
-                                <button
-                                    class="bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-sm transition-colors">
-                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 5l7 7-7 7" />
+                                
+                                <div class="mt-auto flex items-center gap-2 text-white/80 text-xs font-medium">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
-                                </button>
+                                    <span x-text="stop.stadium?.name"></span>
+                                </div>
                             </div>
                         </div>
 
@@ -492,13 +503,13 @@
                     x-transition:leave="ease-in duration-300" x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-90"
                     class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-[2rem] shadow-2xl overflow-hidden"
-                    @click.outside="modalOpen = false">
+                    @click.outside="if(!fullImage) modalOpen = false">
 
                     <!-- Modal Header Image/Gradient -->
                     <div class="relative h-48 bg-gradient-to-r from-[#c1272d] to-[#006233]">
                         <div class="absolute inset-0 bg-black/20"></div>
                         <div class="absolute inset-0"
-                            :style="`background-image: url('${selectedCity?.city_metadata?.image_url || ''}'); background-size: cover; background-position: center; opacity: 0.4; mix-blend-mode: overlay;`">
+                            :style="`background-image: url('${getCityHeroImageUrl(selectedCity?.city)}'); background-size: cover; background-position: center; opacity: 0.4; mix-blend-mode: overlay;`">
                         </div>
 
                         <div class="absolute top-4 right-4 z-10">
@@ -561,6 +572,15 @@
                                             </svg>
                                             <span class="font-medium" x-text="selectedCity?.stadium?.name"></span>
                                         </div>
+                                        
+                                        <!-- Stadium Image -->
+                                        <div class="mt-4 rounded-lg overflow-hidden h-40 shadow-sm border border-gray-100 group relative">
+                                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                                 :style="`background-image: url('${getStadiumImageUrl(selectedCity?.stadium?.name)}');`">
+                                            </div>
+                                            <!-- Optional subtle gradient for depth -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -577,16 +597,22 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <template x-for="place in selectedCity?.must_visit" :key="place.name">
                                             <div
-                                                class="p-4 rounded-xl border border-gray-100 hover:border-[#daa520]/50 hover:bg-amber-50/30 transition-colors group">
-                                                <div class="flex justify-between items-start mb-2">
-                                                    <div class="font-bold text-gray-800 group-hover:text-[#c1272d] transition-colors"
-                                                        x-text="place.name"></div>
-                                                    <span
-                                                        class="text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-gray-100 px-2 py-1 rounded"
-                                                        x-text="place.category"></span>
+                                                class="rounded-xl border border-gray-100 hover:border-[#daa520]/50 hover:bg-amber-50/30 transition-colors group overflow-hidden">
+                                                <!-- Image -->
+                                                <div class="h-32 w-full bg-gray-200 relative cursor-pointer"
+                                                     @click="openImage(getPlaceImageUrl(selectedCity?.city, place.name))">
+                                                    <img :src="getPlaceImageUrl(selectedCity?.city, place.name)" :alt="place.name"
+                                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                        onerror="this.style.display='none'">
+                                                    <div
+                                                        class="absolute top-2 right-2 text-[10px] font-bold uppercase tracking-wider text-white bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full"
+                                                        x-text="place.category"></div>
                                                 </div>
-                                                <p class="text-sm text-gray-500 leading-snug"
-                                                    x-text="place.description"></p>
+                                                <div class="p-4">
+                                                    <div class="font-bold text-gray-800 group-hover:text-[#c1272d] transition-colors mb-1"
+                                                        x-text="place.name"></div>
+                                                    <!-- <p class="text-xs text-gray-500 line-clamp-2" x-text="place.description"></p> -->
+                                                </div>
                                             </div>
                                         </template>
                                         <div x-show="!selectedCity?.must_visit?.length"
@@ -684,126 +710,40 @@
                 </div>
             </div>
         </div>
+        <!-- Image Lightbox -->
+    <div x-show="fullImage" 
+         style="display: none;"
+         class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         @click.self.stop="closeImage">
+        
+        <!-- Close Button -->
+        <button @click.stop="closeImage" class="absolute top-4 right-4 text-white hover:text-[#daa520] transition-colors z-50">
+            <svg class="w-10 h-10 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Image Container -->
+        <div class="relative max-w-7xl max-h-[90vh] w-full flex items-center justify-center"
+             x-show="fullImage"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 scale-90"
+             x-transition:enter-end="opacity-100 scale-100">
+            <img :src="fullImage" 
+                 class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl border-2 border-white/10"
+                 @click.stop>
+        </div>
     </div>
 </div>
+</div>
 
-<!-- PREMIUM FOOTER -->
-<footer class="relative bg-gradient-to-br from-[#1a1a1a] to-[#2d2d2d] text-white pt-20 pb-10 overflow-hidden mt-20">
-    <!-- Footer Pattern -->
-    <div class="absolute inset-0 opacity-5 pointer-events-none mix-blend-overlay"
-        style="background-image: url('/images/site_bg_pattern.png'); background-size: 150px;">
-    </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-            <!-- Brand Section -->
-            <div class="col-span-1 md:col-span-1">
-                <img src="/images/atlas_go_final_logo.png" alt="Atlas Go" class="h-24 w-auto mb-6">
-                <p class="text-gray-400 leading-relaxed mb-6">
-                    The ultimate companion for your AFCON 2025 journey in Morocco. Plan, explore, and
-                    celebrate African football excellence.
-                </p>
-                <div class="flex gap-4">
-                    <a href="#"
-                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#c1272d] hover:text-white transition-colors duration-300">
-                        <span class="sr-only">Facebook</span>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                            <path
-                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                        </svg>
-                    </a>
-                    <a href="#"
-                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:text-white transition-colors duration-300">
-                        <span class="sr-only">Twitter</span>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                            <path
-                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-                        </svg>
-                    </a>
-                    <a href="#"
-                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E1306C] hover:text-white transition-colors duration-300">
-                        <span class="sr-only">Instagram</span>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h4 class="text-white font-bold uppercase tracking-wider mb-6 border-l-4 border-[#daa520] pl-3">
-                    Explore</h4>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-gray-400 hover:text-[#daa520] transition-colors">Home</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-[#daa520] transition-colors">AFCON
-                            News</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-[#daa520] transition-colors">Match
-                            Schedule</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-[#daa520] transition-colors">Host
-                            Cities</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-[#daa520] transition-colors">Buy
-                            Tickets</a></li>
-                </ul>
-            </div>
-
-            <!-- Host Cities -->
-            <div>
-                <h4 class="text-white font-bold uppercase tracking-wider mb-6 border-l-4 border-[#c1272d] pl-3">
-                    Destinations</h4>
-                <ul class="space-y-3">
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Rabat</span></li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Casablanca</span></li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Marrakech</span></li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Tangier</span></li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Agadir</span></li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#006233] rounded-full"></span><span
-                            class="text-gray-400">Fes</span></li>
-                </ul>
-            </div>
-
-            <!-- Newsletter -->
-            <div>
-                <h4 class="text-white font-bold uppercase tracking-wider mb-6 border-l-4 border-[#006233] pl-3">
-                    Stay Updated</h4>
-                <p class="text-gray-400 text-sm mb-4">Subscribe for the latest AFCON 2025 news and
-                    offers.</p>
-                <form class="space-y-2">
-                    <input type="email" placeholder="Your Email Address"
-                        class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#daa520] focus:ring-1 focus:ring-[#daa520] transition-all">
-                    <button
-                        class="w-full bg-gradient-to-r from-[#c1272d] to-[#daa520] text-white font-bold py-2 rounded-lg hover:shadow-lg hover:scale-105 transition-all">Subscribe</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Separator -->
-        <div class="border-t border-white/10 my-8"></div>
-
-        <!-- Bottom Footer -->
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="text-gray-500 text-sm">
-                &copy; 2025 Atlas Go. All rights reserved. Not affiliated with CAF.
-            </div>
-            <div class="flex gap-6 text-sm">
-                <a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" class="text-gray-500 hover:text-white transition-colors">Terms of
-                    Service</a>
-                <a href="#" class="text-gray-500 hover:text-white transition-colors">Contact</a>
-            </div>
-        </div>
-
-        <!-- Bottom Decoration -->
-        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#c1272d] via-[#daa520] to-[#006233]">
-        </div>
-    </div>
-</footer>
 
 <style>
     @keyframes float {
@@ -948,6 +888,7 @@
             plan: null,
             error: null,
             modalOpen: false,
+            fullImage: null, // For lightbox
             selectedCity: null,
             teams: [
                 { name: 'Morocco', code: 'ma', label: '🇲🇦 Morocco (Host)' },
@@ -975,6 +916,52 @@
                 { name: 'Libya', code: 'ly', label: '🇱🇾 Libya' },
                 { name: 'Benin', code: 'bj', label: '🇧🇯 Benin' }
             ],
+
+            getPlaceImageUrl(city, placeName) {
+                if (!city || !placeName) return '';
+                
+                let normalizedCity = city.toLowerCase().trim();
+                if (normalizedCity === 'tanger') normalizedCity = 'tangier';
+                
+                const normalizedPlace = placeName.toLowerCase()
+                    .replace(/-/g, '_')
+                    .replace(/ /g, '_')
+                    .replace(/[^a-z0-9_]/g, '');
+
+                return `/images/places/${normalizedCity}_${normalizedPlace}.jpg`;
+            },
+
+            openImage(url) {
+                this.fullImage = url;
+            },
+            
+            closeImage() {
+                this.fullImage = null;
+            },
+
+            getCityHeroImageUrl(city) {
+                if (!city) return '';
+                let normalizedCity = city.toLowerCase().trim();
+                if (normalizedCity === 'tanger') normalizedCity = 'tangier';
+                return `/images/cities/${normalizedCity}.jpg`;
+            },
+
+            getStadiumImageUrl(stadiumName) {
+                if (!stadiumName) return '';
+                const map = {
+                    'Prince Moulay Abdellah': 'Complexe_Sportif_Prince_Moulay_Abdellah_Stadium.webp',
+                    'Stade Mohammed V': 'mohamed_cinq.jpg',
+                    'Grand Stade de Marrakech': 'stade_marrakech.jpg',
+                    'Grand Stade d\'Agadir': 'stade_adrar.jpg',
+                    'Stade de Fes': 'stade_fes.jpg',
+                    'Grand Stade de Tanger': 'ibn_batouta.webp',
+                    'Ibn Batouta Stadium': 'ibn_batouta.webp',
+                    'TBD Stadium': 'stade_tbd.png',
+                    'Stade TBD': 'stade_tbd.png'
+                };
+                // Default fallback to TBD image
+                return `/images/lesStades/${map[stadiumName] || 'stade_tbd.png'}`;
+            },
 
             getTeamCode() {
                 const found = this.teams.find(t => t.name === this.team);

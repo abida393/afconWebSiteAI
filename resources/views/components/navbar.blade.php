@@ -40,11 +40,11 @@
                             class="absolute bottom-0 left-0 w-full h-1 bg-afcon-light-green transform {{ request()->routeIs('news') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' }} transition-transform origin-left"></span>
                     </a>
 
-                    <a href="#"
+                    <a href="{{ route('cities') }}"
                         class="relative text-white/90 px-1 py-2 text-sm font-bold uppercase tracking-wider hover:text-white transition-colors group">
-                        Videos
+                        Cities
                         <span
-                            class="absolute bottom-0 left-0 w-full h-1 bg-afcon-light-green transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                            class="absolute bottom-0 left-0 w-full h-1 bg-afcon-light-green transform {{ request()->routeIs('cities') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' }} transition-transform origin-left"></span>
                     </a>
 
                     <a href="{{ route('calendar') }}"
@@ -54,21 +54,7 @@
                             class="absolute bottom-0 left-0 w-full h-1 bg-afcon-light-green transform {{ request()->routeIs('calendar') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' }} transition-transform origin-left"></span>
                     </a>
 
-                    <a href="#"
-                        class="relative text-white/90 px-1 py-2 text-sm font-bold uppercase tracking-wider hover:text-white transition-colors group">
-                        Archive
-                        <div
-                            class="absolute bottom-0 left-0 w-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                            <div
-                                class="h-[2px] w-full bg-afcon-light-green transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-center">
-                            </div>
-                            <svg class="absolute w-2.5 h-2.5 text-afcon-light-green fill-current transform scale-0 group-hover:scale-100 transition-transform duration-200 delay-75"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                            </svg>
-                        </div>
-                    </a>
+
                 </div>
             </div>
 
@@ -96,12 +82,11 @@
                 class="text-white block px-3 py-2 rounded-md text-base font-bold uppercase bg-white/10">Home</a>
             <a href="{{ route('news') }}"
                 class="text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-bold uppercase">News</a>
-            <a href="#"
-                class="text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-bold uppercase">Videos</a>
+            <a href="{{ route('cities') }}"
+                class="text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-bold uppercase">Cities</a>
             <a href="{{ route('calendar') }}"
                 class="text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-bold uppercase">Calendar</a>
-            <a href="#"
-                class="text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-bold uppercase">Archive</a>
+
         </div>
     </div>
 </nav>

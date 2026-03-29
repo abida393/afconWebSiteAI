@@ -6,146 +6,80 @@ use Illuminate\Http\Request;
 
 class MatchController extends Controller
 {
-    public function getMatches()
+    public function index()
     {
-        // Mock Data for AFCON 2025
-        // In a real scenario, this would call api.football-data.org
+        $games = \App\Models\Game::with(['team1', 'team2', 'stadium.city'])
+            ->orderBy('match_date')
+            ->get();
+        // Group by Date
+        $grouped = $games->groupBy(function ($game) {
+            return $game->match_date ? $game->match_date->format('Y-m-d') : 'TBD';
+        });
 
-        $matches = [
-            [
-                'date' => 'Sunday, 21 Dec 2025',
-                'is_completed' => true,
-                'matches' => [
-                    [
-                        'id' => 1,
-                        'group' => 'Group A',
-                        'home_team' => 'Morocco',
-                        'home_flag' => '🇲🇦',
-                        'away_team' => 'Comoros',
-                        'away_flag' => '🇰🇲',
-                        'score_home' => 3,
-                        'score_away' => 0,
-                        'status' => 'FT',
-                        'venue' => 'Prince Moulay Abdellah, Rabat'
-                    ]
-                ]
-            ],
-            [
-                'date' => 'Monday, 22 Dec 2025',
-                'is_completed' => true,
-                'matches' => [
-                    [
-                        'id' => 2,
-                        'group' => 'Group A',
-                        'home_team' => 'Mali',
-                        'home_flag' => '🇲🇱',
-                        'away_team' => 'Zambia',
-                        'away_flag' => '🇿🇲',
-                        'score_home' => 1,
-                        'score_away' => 1,
-                        'status' => 'FT',
-                        'venue' => 'Rabat'
-                    ],
-                    [
-                        'id' => 3,
-                        'group' => 'Group B',
-                        'home_team' => 'South Africa',
-                        'home_flag' => '🇿🇦',
-                        'away_team' => 'Angola',
-                        'away_flag' => '🇦🇴',
-                        'score_home' => 2,
-                        'score_away' => 0,
-                        'status' => 'FT',
-                        'venue' => 'Agadir'
-                    ]
-                ]
-            ],
-            [
-                'date' => 'Tuesday, 23 Dec 2025',
-                'is_today' => true,
-                'matches' => [
-                    [
-                        'id' => 4,
-                        'group' => 'Group D',
-                        'home_team' => 'Senegal',
-                        'home_flag' => '🇸🇳',
-                        'away_team' => 'Botswana',
-                        'away_flag' => '🇧🇼',
-                        'time' => '14:00',
-                        'status' => 'LIVE',
-                        'score_home' => 1,
-                        'score_away' => 0,
-                        'venue' => 'Marrakech'
-                    ],
-                    [
-                        'id' => 5,
-                        'group' => 'Group C',
-                        'home_team' => 'Nigeria',
-                        'home_flag' => '🇳🇬',
-                        'away_team' => 'Tanzania',
-                        'away_flag' => '🇹🇿',
-                        'time' => '17:00',
-                        'status' => 'UPCOMING',
-                        'venue' => 'Fez'
-                    ],
-                    [
-                        'id' => 6,
-                        'group' => 'Group C',
-                        'home_team' => 'Tunisia',
-                        'home_flag' => '🇹🇳',
-                        'away_team' => 'Uganda',
-                        'away_flag' => '🇺🇬',
-                        'time' => '21:00',
-                        'status' => 'UPCOMING',
-                        'venue' => 'Fez'
-                    ]
-                ]
-            ],
-            [
-                'date' => 'Wednesday, 24 Dec 2025',
-                'matches' => [
-                    [
-                        'id' => 7,
-                        'group' => 'Group E',
-                        'home_team' => 'Burkina Faso',
-                        'home_flag' => '🇧🇫',
-                        'away_team' => 'Eq. Guinea',
-                        'away_flag' => '🇬🇶',
-                        'time' => '14:00',
-                        'status' => 'SCHEDULED',
-                        'venue' => 'Tangier'
-                    ],
-                    [
-                        'id' => 8,
-                        'group' => 'Group E',
-                        'home_team' => 'Algeria',
-                        'home_flag' => '🇩🇿',
-                        'away_team' => 'Sudan',
-                        'away_flag' => '🇸🇩',
-                        'time' => '17:00',
-                        'status' => 'SCHEDULED',
-                        'venue' => 'Tangier'
-                    ]
-                ]
-            ],
-            [
-                'date' => 'Thursday, 25 Dec 2025',
-                'matches' => [
-                    [
-                        'id' => 9,
-                        'group' => 'Group F',
-                        'home_team' => 'Ivory Coast',
-                        'home_flag' => '🇨🇮',
-                        'away_team' => 'Mozambique',
-                        'away_flag' => '🇲🇿',
-                        'time' => '20:00',
-                        'status' => 'SCHEDULED',
-                        'venue' => 'Casablanca'
-                    ]
-                ]
-            ]
-        ];
+        $response = [];
 
-        return response()->json($matches);
+        foreach ($grouped as $dateStr => $dayMatches) {
+            $matchesForDay = [];
+            foreach ($dayMatches as $match) {
+                // Score Parsing
+                $scoreHome = 0;
+                $scoreAway = 0;
+                if (!empty($match->score) && strpos($match->score, '-') !== false) {
+                    $parts = explode('-', $match->score);
+                    $scoreHome = (int) trim($parts[0]);
+                    $scoreAway = (int) trim($parts[1]);
+                }
+
+                $penaltiesHome = null;
+                $penaltiesAway = null;
+                if (!empty($match->penalty_score) && strpos($match->penalty_score, '-') !== false) {
+                    $pParts = explode('-', $match->penalty_score);
+                    $penaltiesHome = (int) trim($pParts[0]);
+                    $penaltiesAway = (int) trim($pParts[1]);
+                }
+
+                // Status Logic (Prioritize DB status if not default)
+                $dbStatus = $match->status ?? 'scheduled';
+                if ($dbStatus !== 'scheduled') {
+                    $status = strtoupper($dbStatus); // e.g. 'FT', 'LIVE'
+                } else {
+                    // Fallback to inferred
+                    $isPast = $match->match_date && $match->match_date->isPast();
+                    $status = $isPast ? 'FT' : 'UPCOMING';
+                    if ($match->match_date && $match->match_date->isToday()) {
+                        $status = 'LIVE';
+                    }
+                }
+
+                // Format Time
+                $time = $match->match_date ? $match->match_date->format('H:i') : 'TBD';
+
+                $matchesForDay[] = [
+                    'id' => $match->id,
+                    'group' => $match->team1->group_name ? 'Group ' . $match->team1->group_name : $match->stage,
+                    'stage' => $match->stage ?? 'Group Stage',
+                    'venue' => $match->stadium ? $match->stadium->name : 'TBD',
+                    'home_team' => $match->team1->name ?? 'TBD',
+                    'home_flag' => $match->team1->flag_url ?? '',
+                    'home_abbr' => strtoupper(substr($match->team1->name ?? 'TBD', 0, 3)),
+                    'away_team' => $match->team2->name ?? 'TBD',
+                    'away_flag' => $match->team2->flag_url ?? '',
+                    'away_abbr' => strtoupper(substr($match->team2->name ?? 'TBD', 0, 3)),
+                    'score_home' => $scoreHome,
+                    'score_away' => $scoreAway,
+                    'penalties_home' => $penaltiesHome,
+                    'penalties_away' => $penaltiesAway,
+                    'status' => $status,
+                    'time' => $time,
+                ];
+            }
+
+            $response[] = [
+                'date' => $dateStr, // Keep ISO for JS parsing
+                'is_today' => $dateStr === now()->format('Y-m-d'),
+                'matches' => $matchesForDay
+            ];
+        }
+        return view('calendar', ['matches' => $response]);
     }
 }

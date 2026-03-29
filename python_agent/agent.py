@@ -25,31 +25,31 @@ app.add_middleware(
 
 CITY_METADATA = {
     "Rabat": {
-        "image_url": "https://example.com/images/rabat-hassan-tower.jpg",
+        "image_url": "/images/cities/rabat_hero.jpg",
         "description": "The Royal Capital, known for its historic landmarks and administrative importance."
     },
     "Casablanca": {
-        "image_url": "https://example.com/images/casablanca-hassan-ii.jpg",
+        "image_url": "/images/cities/casablanca_hero.jpg",
         "description": "The economic hub and home to the majestic Hassan II Mosque."
     },
     "Marrakech": {
-        "image_url": "https://example.com/images/marrakech-medina.jpg",
+        "image_url": "/images/cities/marrakech_hero.jpg",
         "description": "The Red City, famous for its vibrant souks, palaces, and gardens."
     },
     "Agadir": {
-        "image_url": "https://example.com/images/agadir-beach.jpg",
+        "image_url": "/images/cities/agadir_hero.jpg",
         "description": "A major city on the shore of the Atlantic Ocean, known for its beaches."
     },
     "Fes": {
-        "image_url": "https://example.com/images/fes-medina.jpg",
+        "image_url": "/images/cities/fes_hero.jpg",
         "description": "The cultural capital, home to the world's oldest university and a labyrinthine medina."
     },
     "Tanger": {
-        "image_url": "https://example.com/images/tangier-city.jpg",
+        "image_url": "/images/cities/tangier_hero.jpg",
         "description": "The gateway between Africa and Europe, offering a unique blend of cultures."
     },
     "Tangier": { # Handle potential variation
-        "image_url": "https://example.com/images/tangier-city.jpg",
+        "image_url": "/images/cities/tangier_hero.jpg",
         "description": "The gateway between Africa and Europe, offering a unique blend of cultures."
     },
     "TBD Location": {
@@ -99,32 +99,32 @@ STADIUM_METADATA = {
 
 MUST_VISIT_PLACES = {
     "Rabat": [
-        {"name": "Hassan Tower", "category": "History", "description": "Minaret of an incomplete mosque."},
-        {"name": "Kasbah of the Udayas", "category": "Culture", "description": "Blue and white ancient fortress."}
+        {"name": "Hassan Tower", "category": "History", "description": "Minaret of an incomplete mosque.", "image_url": "/images/places/rabat_hassan_tower.jpg"},
+        {"name": "Kasbah of the Udayas", "category": "Culture", "description": "Blue and white ancient fortress.", "image_url": "/images/places/rabat_kasbah_udayas.jpg"}
     ],
     "Casablanca": [
-        {"name": "Hassan II Mosque", "category": "Religion", "description": "A monumental mosque on the ocean."},
-        {"name": "The Corniche", "category": "Leisure", "description": "Beachfront promenade with cafes and clubs."}
+        {"name": "Hassan II Mosque", "category": "Religion", "description": "A monumental mosque on the ocean.", "image_url": "/images/places/casablanca_hassan_ii_mosque.jpg"},
+        {"name": "The Corniche", "category": "Leisure", "description": "Beachfront promenade with cafes and clubs.", "image_url": "/images/places/casablanca_corniche.jpg"}
     ],
     "Marrakech": [
-        {"name": "Jemaa el-Fnaa", "category": "Culture", "description": "Famous square with storytellers and musicians."},
-        {"name": "Majorelle Garden", "category": "Nature", "description": "Botanical garden created by Jacques Majorelle."}
+        {"name": "Jemaa el-Fnaa", "category": "Culture", "description": "Famous square with storytellers and musicians.", "image_url": "/images/places/marrakech_jemaa_el_fnaa.jpg"},
+        {"name": "Majorelle Garden", "category": "Nature", "description": "Botanical garden created by Jacques Majorelle.", "image_url": "/images/places/marrakech_majorelle_garden.jpg"}
     ],
     "Agadir": [
-        {"name": "Agadir Oufella", "category": "History", "description": "Ruins of the old kasbah with panoramic views."},
-        {"name": "Souk El Had", "category": "Shopping", "description": "One of the largest markets in Morocco."}
+        {"name": "Agadir Oufella", "category": "History", "description": "Ruins of the old kasbah with panoramic views.", "image_url": "/images/places/agadir_oufella.jpg"},
+        {"name": "Souk El Had", "category": "Shopping", "description": "One of the largest markets in Morocco.", "image_url": "/images/places/agadir_souk_el_had.jpg"}
     ],
     "Fes": [
-        {"name": "Al Quaraouiyine", "category": "History", "description": "Oldest existing, continually operating educational institution."},
-        {"name": "Chouara Tannery", "category": "Culture", "description": "Iconic tanneries operating since medieval times."}
+        {"name": "Al Quaraouiyine", "category": "History", "description": "Oldest existing, continually operating educational institution.", "image_url": "/images/places/fes_al_quaraouiyine.jpg"},
+        {"name": "Chouara Tannery", "category": "Culture", "description": "Iconic tanneries operating since medieval times.", "image_url": "/images/places/fes_chouara_tannery.jpg"}
     ],
     "Tanger": [
-        {"name": "Hercules Caves", "category": "Nature", "description": "Mythical caves with a window to the sea."},
-        {"name": "Cap Spartel", "category": "Landmark", "description": "Where the Atlantic meets the Mediterranean."}
+        {"name": "Hercules Caves", "category": "Nature", "description": "Mythical caves with a window to the sea.", "image_url": "/images/places/tangier_hercules_caves.jpg"},
+        {"name": "Cap Spartel", "category": "Landmark", "description": "Where the Atlantic meets the Mediterranean.", "image_url": "/images/places/tangier_cap_spartel.jpg"}
     ],
     "Tangier": [
-        {"name": "Hercules Caves", "category": "Nature", "description": "Mythical caves with a window to the sea."},
-        {"name": "Cap Spartel", "category": "Landmark", "description": "Where the Atlantic meets the Mediterranean."}
+        {"name": "Hercules Caves", "category": "Nature", "description": "Mythical caves with a window to the sea.", "image_url": "/images/places/tangier_hercules_caves.jpg"},
+        {"name": "Cap Spartel", "category": "Landmark", "description": "Where the Atlantic meets the Mediterranean.", "image_url": "/images/places/tangier_cap_spartel.jpg"}
     ],
     "TBD Location": []
 }

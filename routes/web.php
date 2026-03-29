@@ -4,19 +4,14 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\MatchController;
 
-Route::get('/api/matches', [MatchController::class, 'getMatches']);
-
+Route::get('/calendar', [MatchController::class, 'index'])->name('calendar');
 Route::get('/', function () {
     return view('dashboard');
 })->name('dashboard');
+Route::get('/news', [\App\Http\Controllers\NewsController::class, 'index'])->name('news');
+Route::get('/cities', [\App\Http\Controllers\CityController::class, 'index'])->name('cities');
 
-Route::get('/calendar', function () {
-    return view('calendar');
-})->name('calendar');
-
-Route::get('/news', function () {
-    return view('news');
-})->name('news');
+Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])->name('subscribe');
 
 Route::post('/generate-plan', function (Request $request) {
     $team = $request->input('team');

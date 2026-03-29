@@ -9,6 +9,10 @@ class Game extends Model
     protected $table = 'matches';
     protected $guarded = [];
 
+    protected $casts = [
+        'match_date' => 'datetime',
+    ];
+
 
     public function team1()
     {

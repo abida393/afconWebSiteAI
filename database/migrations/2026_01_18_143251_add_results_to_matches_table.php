@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('matches', function (Blueprint $table) {
+            $table->string('score')->nullable()->after('stage'); // Format "2-1" or "1-0"
+            $table->string('status')->default('scheduled')->after('score');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('matches', function (Blueprint $table) {
+            $table->dropColumn(['score', 'status']);
+        });
+    }
+};

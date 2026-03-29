@@ -44,6 +44,9 @@
         <main class="flex-1 w-full relative">
             {{ $slot }}
         </main>
+        
+        <!-- Global Footer -->
+        <x-footer />
     </div>
 </body>
 
